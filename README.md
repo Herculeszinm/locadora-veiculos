@@ -1,75 +1,124 @@
-# React + TypeScript + Vite
+# Sistema de Locação de Veículos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Informações do Projeto
 
-Currently, two official plugins are available:
+**Aluno:** Hercules Rezende Assunção  
+**Curso:** Ciências da Computação  
+**Projeto:** Sistema de Locação de Veículos  
+**Disciplina:** Trabalho acadêmico — N2
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Descrição
 
-## React Compiler
+Sistema web desenvolvido para gerenciar uma locadora de veículos, permitindo administrar cadastros, locações, contratos, vistorias, manutenções, pagamentos e notas fiscais.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O projeto foi desenvolvido utilizando React e TypeScript, com uma API simulada pelo JSON Server para persistência dos dados.
 
-## Expanding the ESLint configuration
+## Tecnologias Utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
+- Bootstrap e Bootstrap Icons
+- Axios
+- React Router
+- JSON Server
+- Node.js e npm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Funcionalidades
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Cadastro, consulta, edição e exclusão de marcas.
+- Gerenciamento de categorias e modelos de veículos.
+- Cadastro e gerenciamento de veículos.
+- Cadastro de clientes.
+- Registro e acompanhamento de manutenções.
+- Abertura e gerenciamento de locações.
+- Cálculo de valores de locação.
+- Geração de contratos.
+- Vistorias de retirada e devolução.
+- Registro de pagamentos.
+- Emissão e consulta de notas fiscais.
+- Filtros e consulta detalhada das locações.
+- Controle de disponibilidade dos veículos.
+- Validações de regras de negócio.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Como Executar o Projeto
 
+### Pré-requisitos
+
+- Node.js e npm instalados.
+- Terminal PowerShell ou equivalente.
+
+### 1. Instalar as dependências
+
+Abra um terminal na pasta do projeto:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Iniciar a API simulada
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Em um terminal, execute:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run server
 ```
+
+O JSON Server utilizará a porta 3001.
+
+### 3. Iniciar a aplicação
+
+Abra outro terminal na mesma pasta e execute:
+
+```bash
+npm run dev
+```
+
+Acesse no navegador:
+
+http://localhost:5173
+
+**Importante:** mantenha os dois terminais funcionando enquanto utiliza o sistema.
+
+## Verificação do Projeto
+
+Para verificar possíveis problemas de código:
+
+```bash
+npm run lint
+```
+
+Para compilar a versão de produção:
+
+```bash
+npm run build
+```
+
+## Organização do Código
+
+- `src/components`: componentes reutilizáveis da interface.
+- `src/models`: interfaces e tipos TypeScript.
+- `src/pages`: páginas e funcionalidades do sistema.
+- `src/service`: serviços responsáveis pela comunicação com a API.
+- `db.json`: banco de dados simulado pelo JSON Server.
+
+## Capturas de Tela
+
+As capturas das principais telas do sistema estão organizadas na pasta `screenshots`:
+
+- Cadastro de marcas.
+- Cadastro de veículos.
+- Cadastro de clientes.
+- Gerenciamento de locações.
+- Detalhes das locações.
+- Vistorias.
+- Pagamentos.
+- Notas fiscais.
+
+## Repositório
+
+https://github.com/Herculeszinm/locadora-veiculos
+
+## Considerações Finais
+
+O sistema foi desenvolvido como atividade acadêmica, aplicando conceitos de desenvolvimento web, componentização, programação com TypeScript, integração com APIs REST e implementação de regras de negócio para uma locadora de veículos.
