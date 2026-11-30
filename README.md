@@ -102,18 +102,39 @@ npm run build
 - `src/service`: serviços responsáveis pela comunicação com a API.
 - `db.json`: banco de dados simulado pelo JSON Server.
 
+
 ## Capturas de Tela
 
-As capturas das principais telas do sistema estão organizadas na pasta `screenshots`:
+### Cadastro de Marcas
+![Tela de Marcas](screenshots/marcas.png)
 
-- Cadastro de marcas.
-- Cadastro de veículos.
-- Cadastro de clientes.
-- Gerenciamento de locações.
-- Detalhes das locações.
-- Vistorias.
-- Pagamentos.
-- Notas fiscais.
+### Cadastro de Categorias
+![Tela de Categorias](screenshots/categorias.png)
+
+### Cadastro de Modelos
+![Tela de Modelos](screenshots/modelos.png)
+
+### Cadastro de Veículos
+![Tela de Veículos](screenshots/veiculos.png)
+
+### Cadastro de Clientes
+![Tela de Clientes](screenshots/clientes.png)
+
+### Gerenciamento de Locações
+![Tela de Locações](<screenshots/locaçoes.png>)
+
+### Manutenções
+![Tela de Manutenções](<screenshots/manutençoes.png>)
+
+### Vistorias e Devoluções
+![Tela de Vistorias e Devoluções](<screenshots/vistorias e devoluçoes.png>)
+
+### Pagamentos
+![Tela de Pagamentos](screenshots/pagamentos.png)
+
+### Notas Fiscais
+![Tela de Notas Fiscais](<screenshots/notas fiscais.png>)
+
 
 ## Repositório
 
