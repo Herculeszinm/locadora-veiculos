@@ -95,11 +95,47 @@ export function LocacaoList() {
     setManutencoes(dadosManutencoes);
   }
 
+
   useEffect(() => {
-    carregarDados().catch(() =>
-      setErro("Erro ao carregar dados da locadora.")
-    );
-  }, []);
+    let ativo = true;
+
+    Promise.all([
+      clienteService.listar(),
+      veiculoService.listar(),
+      modeloService.listar(),
+      categoriaService.listar(),
+      locacaoService.listar(),
+      contratoService.listar(),
+      manutencaoService.listar(),
+    ])
+      .then(([
+        dadosClientes,
+        dadosVeiculos,
+        dadosModelos,
+        dadosCategorias,
+        dadosLocacoes,
+        dadosContratos,
+        dadosManutencoes,
+      ]) => {
+        if (!ativo) return;
+
+        setClientes(dadosClientes);
+        setVeiculos(dadosVeiculos);
+        setModelos(dadosModelos);
+        setCategorias(dadosCategorias);
+        setLocacoes(dadosLocacoes);
+        setContratos(dadosContratos);
+        setManutencoes(dadosManutencoes);
+      })
+      .catch(() => {
+        if (ativo) setErro("Erro ao carregar dados da locadora.");
+      });
+
+    return () => {
+      ativo = false;
+    };
+}, []);
+
 
   
 const veiculosDisponiveis = veiculos.filter((veiculo) => {

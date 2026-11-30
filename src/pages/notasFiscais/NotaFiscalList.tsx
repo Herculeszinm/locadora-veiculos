@@ -46,10 +46,29 @@ export function NotaFiscalList() {
     setClientes(dadosClientes);
   }
 
+  
   useEffect(() => {
-    carregarDados().catch(() =>
-      setErro("Erro ao carregar notas fiscais.")
-    );
+    let ativo = true;
+
+    Promise.all([
+      notaFiscalService.listar(),
+      locacaoService.listar(),
+      clienteService.listar(),
+    ])
+      .then(([dadosNotas, dadosLocacoes, dadosClientes]) => {
+        if (!ativo) return;
+
+        setNotas(dadosNotas);
+        setLocacoes(dadosLocacoes);
+        setClientes(dadosClientes);
+      })
+      .catch(() => {
+        if (ativo) setErro("Erro ao carregar notas fiscais.");
+      });
+
+    return () => {
+      ativo = false;
+    };
   }, []);
 
   const locacoesElegiveis = locacoes.filter(

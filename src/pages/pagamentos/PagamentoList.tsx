@@ -77,11 +77,31 @@ export function PagamentoList() {
     setPagamentos(dadosPagamentos);
   }
 
+  
   useEffect(() => {
-    carregarDados().catch(() =>
-      setErro("Erro ao carregar dados.")
-    );
+    let ativo = true;
+
+    Promise.all([
+      locacaoService.listar(),
+      clienteService.listar(),
+      pagamentoService.listar(),
+    ])
+      .then(([dadosLocacoes, dadosClientes, dadosPagamentos]) => {
+        if (!ativo) return;
+
+        setLocacoes(dadosLocacoes);
+        setClientes(dadosClientes);
+        setPagamentos(dadosPagamentos);
+      })
+      .catch(() => {
+        if (ativo) setErro("Erro ao carregar dados.");
+      });
+
+    return () => {
+      ativo = false;
+    };
   }, []);
+
 
   const locacaoSelecionada = locacoes.find(
     (locacao) => locacao.id === locacaoId

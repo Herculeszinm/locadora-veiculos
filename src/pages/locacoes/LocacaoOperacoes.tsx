@@ -90,11 +90,37 @@ export function LocacaoOperacoes() {
     setClientes(cl);
   }
 
+ 
   useEffect(() => {
-    carregarDados().catch(() => {
-      setErro("Erro ao carregar os dados.");
-    });
+    let ativo = true;
+
+    Promise.all([
+      locacaoService.listar(),
+      vistoriaService.listar(),
+      veiculoService.listar(),
+      modeloService.listar(),
+      categoriaService.listar(),
+      clienteService.listar(),
+    ])
+      .then(([ls, vs, ve, mo, ca, cl]) => {
+        if (!ativo) return;
+
+        setLocacoes(ls);
+        setVistorias(vs);
+        setVeiculos(ve);
+        setModelos(mo);
+        setCategorias(ca);
+        setClientes(cl);
+      })
+      .catch(() => {
+        if (ativo) setErro("Erro ao carregar os dados.");
+      });
+
+    return () => {
+      ativo = false;
+    };
   }, []);
+
 
   const locacao = locacoes.find((l) => l.id === locacaoId);
 
