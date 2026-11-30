@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { MarcaList } from "./pages/marcas/MarcaList";
 import { CategoriaList } from "./pages/categorias/CategoriaList";
@@ -12,6 +12,7 @@ import { LocacaoOperacoes } from "./pages/locacoes/LocacaoOperacoes";
 import { PagamentoList } from "./pages/pagamentos/PagamentoList";
 import { NotaFiscalList } from "./pages/notasFiscais/NotaFiscalList";
 import { LocacaoDetalhe } from "./pages/locacoes/LocacaoDetalhe";
+import { Home } from "./pages/Home";
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
         <Route path="/veiculos" element={<VeiculoList />} />
         <Route path="/modelos" element={<ModeloList />} />
         <Route path="/categorias" element={<CategoriaList />} />
-        <Route path="/" element={<Navigate to="/marcas" replace />} />
+        <Route path="/" element={<Home />} />
         <Route path="/marcas" element={<MarcaList />} />
       </Routes>
     </BrowserRouter>
